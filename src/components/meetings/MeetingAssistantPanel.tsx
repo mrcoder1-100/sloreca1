@@ -189,52 +189,180 @@ export default function MeetingAssistantPanel({
   const [savedMemoryId, setSavedMemoryId] = useState<string | null>(null);
   const [savingMemory, setSavingMemory] = useState(false);
 
-  const handleSummarizeAndSaveToMemory = async () => {
+  // Live Screen & Audio Recording State
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordingSeconds, setRecordingSeconds] = useState(0);
+  const [liveTranscript, setLiveTranscript] = useState('');
+  const [recordStream, setRecordStream] = useState<MediaStream | null>(null);
+
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const recordedChunksRef = useRef<Blob[]>([]);
+  const recognitionRef = useRef<any>(null);
+  const timerRef = useRef<any>(null);
+
+  // Real-time speech-to-text listener
+  const startSpeechRecognition = () => {
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SpeechRecognition) return;
+
+    try {
+      const rec = new SpeechRecognition();
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.lang = 'en-US';
+
+      rec.onresult = (event: any) => {
+        let transcriptText = '';
+        for (let i = 0; i < event.results.length; i++) {
+          transcriptText += event.results[i][0].transcript + ' ';
+        }
+        if (transcriptText.trim()) {
+          const formattedSeconds = formatTimer(recordingSeconds);
+          setLiveTranscript(prev => {
+            if (!prev.includes(transcriptText.trim())) {
+              return `${prev}\n[${formattedSeconds}] Spoken: ${transcriptText.trim()}`.trim();
+            }
+            return prev;
+          });
+        }
+      };
+
+      rec.onerror = () => {};
+      rec.start();
+      recognitionRef.current = rec;
+    } catch {
+      // Speech recognition fallback
+    }
+  };
+
+  const formatTimer = (sec: number) => {
+    const mins = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${mins.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  };
+
+  const startMeetingRecording = async (type: 'screen' | 'mic' = 'screen') => {
+    try {
+      setAiError('');
+      let stream: MediaStream;
+
+      if (type === 'screen') {
+        // Captures Google Meet tab / full screen with tab audio
+        stream = await navigator.mediaDevices.getDisplayMedia({
+          video: true,
+          audio: true,
+        });
+      } else {
+        // Captures microphone audio
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
+        });
+      }
+
+      setRecordStream(stream);
+      recordedChunksRef.current = [];
+
+      const mimeType = type === 'screen' ? 'video/webm' : 'audio/webm';
+      const options = MediaRecorder.isTypeSupported(mimeType) ? { mimeType } : undefined;
+      const mediaRecorder = new MediaRecorder(stream, options);
+
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) {
+          recordedChunksRef.current.push(e.data);
+        }
+      };
+
+      mediaRecorder.start(1000); // 1-second chunks
+      mediaRecorderRef.current = mediaRecorder;
+      setIsRecording(true);
+      setRecordingSeconds(0);
+
+      // Start elapsed timer
+      timerRef.current = setInterval(() => {
+        setRecordingSeconds(s => s + 1);
+      }, 1000);
+
+      // Start live speech-to-text
+      startSpeechRecognition();
+
+      // Handle user stopping stream from browser share bar
+      stream.getVideoTracks().forEach(track => {
+        track.onended = () => {
+          stopMeetingRecording();
+        };
+      });
+    } catch (err: any) {
+      setAiError('Could not start recording: ' + (err?.message || 'Permission denied'));
+    }
+  };
+
+  const stopMeetingRecording = () => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    if (recognitionRef.current) {
+      try { recognitionRef.current.stop(); } catch {}
+    }
+
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
+      mediaRecorderRef.current.stop();
+    }
+
+    if (recordStream) {
+      recordStream.getTracks().forEach(track => track.stop());
+    }
+
+    setIsRecording(false);
+  };
+
+  const handleFinishAndSaveMemory = async () => {
+    stopMeetingRecording();
+    setSavingMemory(true);
     setAiLoading(true);
     setAiError('');
+
     const fullTranscript = [
+      liveTranscript ? `Spoken Meeting Transcript:\n${liveTranscript}` : '',
       notes ? `Live Notes:\n${notes}` : '',
       points.length ? `Speaking Points:\n${points.map(p => `- ${p.text}`).join('\n')}` : '',
       actionItems.length ? `Action Items:\n${actionItems.map(a => `- ${a.text}`).join('\n')}` : '',
     ].filter(Boolean).join('\n\n');
 
-    if (!fullTranscript.trim()) {
-      setAiError('Please type some notes or speaking points to process.');
-      setAiLoading(false);
-      return;
-    }
+    const durationStr = formatTimer(recordingSeconds || 60);
 
     try {
-      // 1. Generate live executive summary
-      const summaryRes = await api.post('/ai/summarize-meeting', {
-        title: meetingTitle,
-        meetingId,
-        notes,
-        transcript: fullTranscript,
-      });
-      setAiSummary(summaryRes);
+      const formData = new FormData();
+      formData.append('meetingId', meetingId);
+      formData.append('title', meetingTitle);
+      formData.append('date', new Date().toISOString().split('T')[0]);
+      formData.append('duration', durationStr);
+      formData.append('projectId', selectedProjectId);
+      formData.append('participants', currentUser || 'You');
+      formData.append('transcript', fullTranscript || `Meeting transcript for ${meetingTitle}`);
+      formData.append('notes', notes);
 
-      // 2. Automatically save & index into Historical Meeting Memory database!
-      setSavingMemory(true);
-      const memoryRes = await api.post('/meetings/memory/process', {
-        meetingId,
-        title: meetingTitle,
-        date: new Date().toISOString().split('T')[0],
-        duration: '00:15:00',
-        projectId: selectedProjectId,
-        participants: [currentUser || 'You'],
-        transcript: fullTranscript,
-        notes,
-      });
+      if (recordedChunksRef.current.length > 0) {
+        const mime = recordedChunksRef.current[0].type || 'video/webm';
+        const recordedBlob = new Blob(recordedChunksRef.current, { type: mime });
+        const ext = mime.includes('video') ? '.webm' : '.webm';
+        formData.append('recording', recordedBlob, `meeting-recording-${Date.now()}${ext}`);
+      }
+
+      // Upload actual recorded meeting video & process AI topic segmentation
+      const memoryRes = await fetch('/api/meetings/memory/process', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('sloreca_token') || ''}`,
+        },
+        body: formData,
+      }).then(r => r.json());
 
       if (memoryRes?.id) {
         setSavedMemoryId(memoryRes.id);
       }
     } catch (err: any) {
-      setAiError(err?.message || 'Failed to generate & save meeting memory.');
+      setAiError(err?.message || 'Failed to save actual meeting recording');
     } finally {
-      setAiLoading(false);
       setSavingMemory(false);
+      setAiLoading(false);
     }
   };
 
@@ -258,37 +386,68 @@ export default function MeetingAssistantPanel({
           <span className="text-xs text-muted-foreground">{completedPoints} / {totalPoints} Points Completed</span>
         </div>
 
-        {/* AI Meeting Memory Processing Card */}
-        <div className="p-3.5 rounded-lg bg-emerald/10 border border-emerald/20 space-y-3 shadow-sm">
+        {/* Live Meeting Recording & Intelligence Bar */}
+        <div className="p-4 rounded-xl bg-charcoal border border-border shadow-md space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5">
-              <span className="text-emerald font-bold">🧠</span>
-              <span className="text-xs font-bold text-emerald">SLORECA Meeting Memory</span>
+            <div className="flex items-center gap-2">
+              <span className={`w-3 h-3 rounded-full ${isRecording ? 'bg-red-500 animate-ping' : 'bg-muted-foreground'}`} />
+              <span className="text-xs font-bold uppercase tracking-wider text-white">
+                {isRecording ? `REC ${formatTimer(recordingSeconds)}` : 'Meeting Recorder'}
+              </span>
             </div>
-            <button
-              onClick={handleSummarizeAndSaveToMemory}
-              disabled={aiLoading || savingMemory}
-              className="btn-emerald rounded-md text-xs px-3 py-1.5 font-semibold disabled:opacity-50 flex items-center gap-1"
-            >
-              {aiLoading ? 'Analyzing & Indexing...' : '✨ Summarize & Save to Memory'}
-            </button>
+
+            {isRecording ? (
+              <button
+                onClick={handleFinishAndSaveMemory}
+                disabled={savingMemory}
+                className="px-3 py-1.5 rounded bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-md animate-pulse"
+              >
+                <span>⏹️</span>
+                <span>{savingMemory ? 'Processing Recording...' : 'Stop & Save to Memory'}</span>
+              </button>
+            ) : (
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => startMeetingRecording('screen')}
+                  className="btn-emerald text-xs px-3 py-1.5 rounded-md font-semibold flex items-center gap-1 shadow-sm"
+                  title="Capture actual Google Meet screen & audio"
+                >
+                  <span>🎥</span>
+                  <span>Record GMeet Screen</span>
+                </button>
+                <button
+                  onClick={() => startMeetingRecording('mic')}
+                  className="px-2.5 py-1.5 text-xs rounded border border-border hover:bg-secondary text-white font-medium flex items-center gap-1"
+                  title="Capture live microphone audio"
+                >
+                  <span>🎙️</span>
+                  <span>Audio</span>
+                </button>
+              </div>
+            )}
           </div>
 
+          {isRecording && (
+            <p className="text-[11px] text-emerald-light animate-pulse">
+              🔴 Live recording active! Spoken words are being automatically captured with timestamps.
+            </p>
+          )}
+
           {savedMemoryId && (
-            <div className="p-2 rounded bg-emerald/20 border border-emerald/30 text-xs text-emerald flex items-center justify-between">
-              <span>✓ Permanently saved in SLORECA Memory!</span>
+            <div className="p-2.5 rounded-lg bg-emerald/20 border border-emerald/30 text-xs text-emerald flex items-center justify-between animate-fade-in">
+              <span className="font-semibold">✓ Actual recording & memory saved!</span>
               <a
                 href={`/meetings/memory/${savedMemoryId}`}
                 target="_blank"
                 rel="noreferrer"
-                className="font-bold underline text-[11px] hover:text-emerald-light"
+                className="font-bold underline text-xs hover:text-emerald-light flex items-center gap-1"
               >
-                Open Memory Record →
+                <span>View Memory & Player →</span>
               </a>
             </div>
           )}
 
-          {aiError && <p className="text-xs text-red-600">{aiError}</p>}
+          {aiError && <p className="text-xs text-red-400">{aiError}</p>}
         </div>
 
         {/* AI Generated Summary & Action Items Card */}
