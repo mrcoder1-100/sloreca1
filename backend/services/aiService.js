@@ -293,6 +293,66 @@ ${JSON.stringify(tasks, null, 2)}
   return result;
 }
 
+/**
+ * 7. Meeting Memory & Historical Intelligence Segmentation
+ */
+async function processHistoricalMeetingMemory({ title, duration, transcript, notes, participants }) {
+  const system = `${SECURITY_SYSTEM_INSTRUCTION}
+You are an advanced Organizational Meeting Memory & Speech Intelligence Engine for SLORECA.
+Your task is to analyze a completed meeting recording's transcript/notes and generate a structured, time-indexed historical knowledge record.
+
+You must segment the meeting into sequential, distinct topic chapters with start and end timestamps (e.g., "00:00" to "08:35"), calculate the duration, summarize each topic in bullet points, identify all decisions made with exact timestamps, and extract all actionable tasks with assignees, deadlines, priorities, and exact source timestamps.
+
+Return a strictly valid JSON object matching this schema:
+{
+  "summaryOverview": "Executive overview of what the entire meeting accomplished",
+  "topics": [
+    {
+      "title": "Clear Topic Name (e.g., UI Development & Design System)",
+      "startTimestamp": "MM:SS or HH:MM:SS (e.g. 08:35)",
+      "endTimestamp": "MM:SS or HH:MM:SS (e.g. 22:10)",
+      "startSeconds": 515,
+      "endSeconds": 1330,
+      "durationStr": "13m 35s",
+      "summary": [
+        "Bulleted summary of what was discussed in this segment"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "text": "Specific decision made by the team",
+      "timestamp": "MM:SS or HH:MM:SS (e.g. 18:42)",
+      "seconds": 1122
+    }
+  ],
+  "actionItems": [
+    {
+      "task": "Specific actionable task",
+      "assignee": "Name of assigned person, or null",
+      "deadline": "YYYY-MM-DD or timeframe mentioned, or null",
+      "priority": "low | medium | high",
+      "timestamp": "MM:SS or HH:MM:SS (e.g. 32:18)",
+      "seconds": 1938
+    }
+  ]
+}
+
+Convert all timestamps to integer seconds (e.g., "08:35" -> 515).
+`;
+
+  const prompt = `
+MEETING TITLE: ${title || "Untitled Meeting"}
+DURATION: ${duration || "01:00:00"}
+PARTICIPANTS: ${Array.isArray(participants) ? participants.join(", ") : "Team"}
+
+COMPLETE TRANSCRIPT / NOTES:
+${transcript || notes || "No transcript available"}
+`;
+
+  return await callAi(prompt, system, true);
+}
+
 module.exports = {
   testConnection,
   askAssistant,
@@ -300,4 +360,5 @@ module.exports = {
   summarizeMeeting,
   semanticSearch,
   analyzeProject,
+  processHistoricalMeetingMemory,
 };

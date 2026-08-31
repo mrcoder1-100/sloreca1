@@ -17,6 +17,7 @@ const searchRoutes = require("./routes/search");
 const { auth } = require("./middleware/auth");
 const googleIntegrationsRoutes = require("./routes/googleIntegrations");
 const aiRoutes = require("./routes/ai");
+const meetingMemoryRoutes = require("./routes/meetingMemory");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -39,6 +40,7 @@ app.use("/api/messages", messagesRoutes);
 app.use("/api/docs", docsRoutes);
 app.use("/api/tasks", tasksRoutes);
 app.use("/api/files", filesRoutes);
+app.use("/api/meetings/memory", meetingMemoryRoutes);
 app.use("/api/meetings", meetingsRoutes);
 app.use("/api/notifications", notificationsRoutes);
 app.use("/api/projects", projectsRoutes);

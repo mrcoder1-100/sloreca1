@@ -37,6 +37,14 @@ export default function ProjectDetail() {
   const [insights, setInsights] = useState<ProjectInsights | null>(null);
   const [insightsLoading, setInsightsLoading] = useState(false);
   const [insightsError, setInsightsError] = useState('');
+  const [projectMemories, setProjectMemories] = useState<any[]>([]);
+
+  useEffect(() => {
+    if (!projectId) return;
+    api.get(`/meetings/memory?projectId=${projectId}`)
+      .then(res => setProjectMemories(res || []))
+      .catch(() => setProjectMemories([]));
+  }, [projectId]);
 
   const fetchInsights = async () => {
     if (!projectId) return;
@@ -225,27 +233,71 @@ export default function ProjectDetail() {
         )}
 
         {view === 'timeline' && (
-          /* Timeline View */
-          <div className="space-y-3">
-            {project.tasks.map((task, i) => (
-              <div key={task.id} className="flex items-center gap-4">
-                <div className="w-8 text-center">
-                  <div className={`w-3 h-3 rounded-full mx-auto ${task.status === 'done' ? 'bg-emerald' : task.status === 'in-progress' ? 'bg-copper' : 'bg-muted'}`} />
-                  {i < project.tasks.length - 1 && <div className="w-px h-8 bg-border mx-auto" />}
-                </div>
-                <div className="content-card rounded-md p-3 flex-1 cursor-pointer hover:bg-secondary transition-colors" onClick={() => setSelectedTask(task)}>
-                  <div className="flex items-center justify-between">
-                    <h4 className="text-sm font-medium">{task.title}</h4>
-                    <span className={`text-xs px-2 py-0.5 rounded-sm font-medium ${
-                      task.status === 'done' ? 'bg-emerald/10 text-emerald' :
-                      task.status === 'in-progress' ? 'bg-copper/10 text-copper' :
-                      'bg-secondary text-muted-foreground'
-                    }`}>{task.status}</span>
-                  </div>
-                  <p className="text-xs text-muted-foreground mt-1">{task.assignee}</p>
+          /* Historical Timeline View */
+          <div className="space-y-6 max-w-4xl animate-fade-in">
+            {/* Connected Meeting Memories Milestone Section */}
+            {projectMemories.length > 0 && (
+              <div className="space-y-3">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-emerald flex items-center gap-1.5">
+                  <span>🧠</span> Connected Meeting Milestones ({projectMemories.length})
+                </h3>
+                <div className="space-y-3">
+                  {projectMemories.map(mem => (
+                    <div
+                      key={mem.id}
+                      onClick={() => navigate(`/meetings/memory/${mem.id}`)}
+                      className="content-card rounded-lg p-4 border-emerald/30 bg-emerald/5 hover:bg-emerald/10 cursor-pointer transition-all space-y-2"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
+                          <span>📹</span> {mem.title}
+                        </span>
+                        <span className="text-[11px] font-mono text-emerald font-semibold">
+                          📅 {mem.date} · ⏱️ {mem.duration}
+                        </span>
+                      </div>
+                      <p className="text-xs font-serif-content text-muted-foreground line-clamp-2">
+                        {mem.summaryOverview}
+                      </p>
+                      <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1 border-t border-emerald/20">
+                        <span>🎯 {mem.decisions?.length || 0} Decisions Logged</span>
+                        <span className="text-emerald font-semibold hover:underline">
+                          Open Time-Indexed Memory & Recording →
+                        </span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            ))}
+            )}
+
+            {/* Task Execution Progress Timeline */}
+            <div className="space-y-3">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                📋 Task Execution & Kanban Evolution
+              </h3>
+              <div className="space-y-3">
+                {project.tasks.map((task, i) => (
+                  <div key={task.id} className="flex items-center gap-4">
+                    <div className="w-8 text-center">
+                      <div className={`w-3 h-3 rounded-full mx-auto ${task.status === 'done' ? 'bg-emerald' : task.status === 'in-progress' ? 'bg-copper' : 'bg-muted'}`} />
+                      {i < project.tasks.length - 1 && <div className="w-px h-8 bg-border mx-auto" />}
+                    </div>
+                    <div className="content-card rounded-md p-3 flex-1 cursor-pointer hover:bg-secondary transition-colors" onClick={() => setSelectedTask(task)}>
+                      <div className="flex items-center justify-between">
+                        <h4 className="text-sm font-medium">{task.title}</h4>
+                        <span className={`text-xs px-2 py-0.5 rounded-sm font-medium ${
+                          task.status === 'done' ? 'bg-emerald/10 text-emerald' :
+                          task.status === 'in-progress' ? 'bg-copper/10 text-copper' :
+                          'bg-secondary text-muted-foreground'
+                        }`}>{task.status}</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-1">{task.assignee}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         )}
 

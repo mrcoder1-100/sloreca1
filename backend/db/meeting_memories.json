@@ -1,0 +1,165 @@
+[
+  {
+    "id": "mem-rev-01",
+    "meetingId": "mt-rev-01",
+    "title": "Platform Architecture & Q3 Roadmap Review",
+    "date": "2026-08-31",
+    "startTime": "14:00",
+    "endTime": "15:20",
+    "duration": "01:20:00",
+    "durationSeconds": 4800,
+    "projectId": "p1",
+    "channelId": "ch-engineering",
+    "participants": [
+      "Alice Chen",
+      "Bob Park",
+      "Ravi Kumar",
+      "Elena Rostova",
+      "Marcus Vance",
+      "Sara Lin",
+      "David Kim",
+      "You"
+    ],
+    "recordingUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    "summaryOverview": "Complete historical review of SLORECA platform architecture, frontend design token system, API v2 payment gateway integration, and Q3 deployment strategy. All module ownerships and delivery timelines were locked.",
+    "topics": [
+      {
+        "id": "top-1",
+        "title": "Project Status & Sprint Velocity",
+        "startTimestamp": "00:00",
+        "endTimestamp": "08:35",
+        "startSeconds": 0,
+        "endSeconds": 515,
+        "durationStr": "8m 35s",
+        "summary": [
+          "Current sprint progress reviewed across all 4 core teams.",
+          "Velocity reached 88% completion on scheduled milestones.",
+          "Pending authentication migration identified as top focus."
+        ]
+      },
+      {
+        "id": "top-2",
+        "title": "UI Development & Design System Tokens",
+        "startTimestamp": "08:35",
+        "endTimestamp": "22:10",
+        "startSeconds": 515,
+        "endSeconds": 1330,
+        "durationStr": "13m 35s",
+        "summary": [
+          "Dashboard grid layout and dark mode glassmorphism styles approved.",
+          "Mobile responsive density for tablet & phone viewports demonstrated.",
+          "Design system token naming finalized for engineering handoff."
+        ]
+      },
+      {
+        "id": "top-3",
+        "title": "Backend Architecture & Payment API Integration",
+        "startTimestamp": "22:10",
+        "endTimestamp": "38:45",
+        "startSeconds": 1330,
+        "endSeconds": 2325,
+        "durationStr": "16m 35s",
+        "summary": [
+          "Payment gateway webhook retry strategy and payload verification discussed.",
+          "OAuth2 token refresh auto-recovery mechanism analyzed and approved.",
+          "Database query indexing strategy locked for high-concurrency channel messaging."
+        ]
+      },
+      {
+        "id": "top-4",
+        "title": "Quality Assurance, Security & Bug Triage",
+        "startTimestamp": "38:45",
+        "endTimestamp": "51:20",
+        "startSeconds": 2325,
+        "endSeconds": 3080,
+        "durationStr": "12m 35s",
+        "summary": [
+          "Audit of 14 reported edge-case bugs completed.",
+          "Cross-origin session persistence verified for multi-window meeting split screen.",
+          "Automated end-to-end regression test suite assigned to Sara."
+        ]
+      },
+      {
+        "id": "top-5",
+        "title": "Production Deployment & Infrastructure",
+        "startTimestamp": "51:20",
+        "endTimestamp": "01:08:40",
+        "startSeconds": 3080,
+        "endSeconds": 4120,
+        "durationStr": "17m 20s",
+        "summary": [
+          "Zero-downtime blue/green deployment strategy outlined.",
+          "Redis caching layer specifications finalized.",
+          "Backup replication intervals set to 6-hour snapshots."
+        ]
+      },
+      {
+        "id": "top-6",
+        "title": "Final Decisions & Action Item Assignment",
+        "startTimestamp": "01:08:40",
+        "endTimestamp": "01:20:00",
+        "startSeconds": 4120,
+        "endSeconds": 4800,
+        "durationStr": "11m 20s",
+        "summary": [
+          "Confirmed module ownerships and final QA sign-off date.",
+          "All team leads locked in Friday delivery deadlines."
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "id": "dec-1",
+        "text": "Adopt unified design tokens with dark-mode first styling for all workplace modules.",
+        "timestamp": "18:42",
+        "seconds": 1122
+      },
+      {
+        "id": "dec-2",
+        "text": "Deprecate legacy auth endpoints in favor of JWT bearer token verification on v2 routes.",
+        "timestamp": "31:15",
+        "seconds": 1875
+      },
+      {
+        "id": "dec-3",
+        "text": "Implement automatic Blue/Green deployment with instant rollback on health check failure.",
+        "timestamp": "58:05",
+        "seconds": 3485
+      }
+    ],
+    "actionItems": [
+      {
+        "id": "act-1",
+        "task": "Complete Payment API webhook validation and endpoint tests",
+        "assignee": "Ravi Kumar",
+        "deadline": "2026-09-04",
+        "priority": "high",
+        "timestamp": "32:18",
+        "seconds": 1938,
+        "pushedToKanban": true
+      },
+      {
+        "id": "act-2",
+        "task": "Finalize mobile responsive sidebar and compact navigation density",
+        "assignee": "Bob Park",
+        "deadline": "2026-09-02",
+        "priority": "medium",
+        "timestamp": "14:50",
+        "seconds": 890,
+        "pushedToKanban": false
+      },
+      {
+        "id": "act-3",
+        "task": "Set up automated test suite for meeting audio recording pipeline",
+        "assignee": "Sara Lin",
+        "deadline": "2026-09-05",
+        "priority": "medium",
+        "timestamp": "46:12",
+        "seconds": 2772,
+        "pushedToKanban": false
+      }
+    ],
+    "transcript": "[00:00] Alice Chen: Good afternoon everyone. Let's begin the Platform Architecture & Q3 Roadmap Review.\n[03:15] Bob Park: Sprint velocity is currently at 88%, tracking ahead of our projected timeline.\n[08:35] Alice Chen: Moving on to UI Development. Bob, please share the latest design tokens.\n[14:50] Bob Park: The dashboard wireframes and tokens are ready. I will finalize mobile responsive density by Wednesday.\n[18:42] Alice Chen: Decision made: We will adopt unified design tokens with dark mode first styling across the entire workspace.\n[22:10] Elena Rostova: Let's discuss backend architecture and the API v2 migration.\n[31:15] Ravi Kumar: We are deprecating legacy auth tokens. All v2 endpoints will use standard JWT verification.\n[32:18] Ravi Kumar: I will complete the Payment API webhook validation and deploy endpoint tests before Friday.\n[38:45] Marcus Vance: QA status: We triaged 14 edge case bugs, including cross-window split meeting mode.\n[46:12] Sara Lin: I will set up automated end-to-end regression tests for the media recording pipeline.\n[51:20] David Kim: On deployment: We are configuring blue/green zero-downtime deployment on AWS with 6-hour snapshot replication.\n[58:05] Alice Chen: Decision: Blue/green deployment approved.\n[01:08:40] Alice Chen: Let's summarize our action items and wrap up. Thank you team.",
+    "createdAt": "2026-08-31T14:15:00.000Z"
+  }
+]

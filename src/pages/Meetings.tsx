@@ -2,9 +2,11 @@ import { api } from '@/lib/api';
 import { useApp } from '@/stores/appStore';
 import { useEffect, useState } from 'react';
 import { openSplitMeetingWindow } from '@/lib/meetings';
+import MeetingMemoryList from '@/components/meetings/MeetingMemoryList';
 
 export default function Meetings() {
   const { meetings, addMeeting, deleteMeeting } = useApp();
+  const [activeTab, setActiveTab] = useState<'memory' | 'scheduled'>('memory');
   const [creating, setCreating] = useState(false);
   const [form, setForm] = useState({
     title: '',
@@ -64,29 +66,73 @@ export default function Meetings() {
   };
 
   return (
-    <div className="max-w-3xl">
-      <div className="flex items-center justify-between mb-8">
+    <div className="max-w-6xl mx-auto space-y-6">
+      {/* Top Header */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
         <div>
-          <h1 className="text-2xl font-bold">Meetings</h1>
-          <p className="text-muted-foreground mt-1">{upcoming.length} upcoming</p>
+          <h1 className="text-2xl font-bold flex items-center gap-2">
+            <span>📹</span>
+            <span>Meetings & Intelligence</span>
+          </h1>
+          <p className="text-xs text-muted-foreground mt-1">
+            Capture, schedule, and explore permanent historical meeting memory.
+          </p>
         </div>
-        <div className="flex items-center gap-2">
-          {!googleConnected && (
-            <button
-              onClick={async () => {
-                const res = await api.get('/integrations/google/connect');
-                if (res?.url) window.location.href = res.url;
-              }}
-              className="px-4 py-2.5 text-sm border border-border rounded-md hover:bg-secondary transition-colors"
-            >
-              Connect Google
-            </button>
-          )}
-          <button onClick={() => setCreating(true)} className="btn-emerald rounded-md">
-            Schedule Meeting
+
+        {/* Tab Navigation */}
+        <div className="flex items-center gap-1 bg-secondary/50 p-1 rounded-lg border border-border">
+          <button
+            onClick={() => setActiveTab('memory')}
+            className={`text-xs px-3.5 py-1.5 rounded-md font-semibold transition-all ${
+              activeTab === 'memory'
+                ? 'bg-emerald text-white shadow-sm'
+                : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            🧠 Historical Meeting Memory
+          </button>
+          <button
+            onClick={() => setActiveTab('scheduled')}
+            className={`text-xs px-3.5 py-1.5 rounded-md font-semibold transition-all ${
+              activeTab === 'scheduled'
+                ? 'bg-emerald text-white shadow-sm'
+                : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            📅 Live & Scheduled ({upcoming.length})
           </button>
         </div>
       </div>
+
+      {/* Tab 1: Historical Meeting Memory */}
+      {activeTab === 'memory' && (
+        <div className="animate-fade-in">
+          <MeetingMemoryList />
+        </div>
+      )}
+
+      {/* Tab 2: Live & Scheduled Meetings */}
+      {activeTab === 'scheduled' && (
+        <div className="max-w-3xl space-y-6 animate-fade-in">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Upcoming Schedule</h2>
+            <div className="flex items-center gap-2">
+              {!googleConnected && (
+                <button
+                  onClick={async () => {
+                    const res = await api.get('/integrations/google/connect');
+                    if (res?.url) window.location.href = res.url;
+                  }}
+                  className="px-3 py-1.5 text-xs border border-border rounded-md hover:bg-secondary transition-colors"
+                >
+                  Connect Google
+                </button>
+              )}
+              <button onClick={() => setCreating(true)} className="btn-emerald text-xs rounded-md">
+                Schedule Meeting
+              </button>
+            </div>
+          </div>
 
       {creating && (
         <div className="content-card rounded-md p-6 mb-6">
@@ -244,6 +290,8 @@ export default function Meetings() {
             ))}
           </div>
         </section>
+      )}
+        </div>
       )}
     </div>
   );

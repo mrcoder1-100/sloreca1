@@ -21,6 +21,7 @@ import NotFound from "@/pages/NotFound";
 import Login from "@/pages/Login";
 import Register from "@/pages/Register";
 import MeetingAssistant from "@/pages/MeetingAssistant";
+import MeetingMemoryDetail from "@/pages/MeetingMemoryDetail";
 
 const queryClient = new QueryClient();
 
@@ -45,6 +46,7 @@ const App = () => (
                   <Route path="/projects" element={<Projects />} />
                   <Route path="/projects/:projectId" element={<ProjectDetail />} />
                   <Route path="/meetings" element={<Meetings />} />
+                  <Route path="/meetings/memory/:memoryId" element={<MeetingMemoryDetail />} />
                   <Route path="/notifications" element={<Notifications />} />
                   <Route path="/settings" element={<Settings />} />
                 </Route>
