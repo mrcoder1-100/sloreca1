@@ -186,7 +186,10 @@ export default function MeetingAssistantPanel({
     setActionItems(prev => prev.filter(a => a.id !== actionId));
   };
 
-  const handleSummarize = async () => {
+  const [savedMemoryId, setSavedMemoryId] = useState<string | null>(null);
+  const [savingMemory, setSavingMemory] = useState(false);
+
+  const handleSummarizeAndSaveToMemory = async () => {
     setAiLoading(true);
     setAiError('');
     const fullTranscript = [
@@ -196,23 +199,42 @@ export default function MeetingAssistantPanel({
     ].filter(Boolean).join('\n\n');
 
     if (!fullTranscript.trim()) {
-      setAiError('Please enter some notes or speaking points to summarize.');
+      setAiError('Please type some notes or speaking points to process.');
       setAiLoading(false);
       return;
     }
 
     try {
-      const res = await api.post('/ai/summarize-meeting', {
+      // 1. Generate live executive summary
+      const summaryRes = await api.post('/ai/summarize-meeting', {
         title: meetingTitle,
         meetingId,
         notes,
         transcript: fullTranscript,
       });
-      setAiSummary(res);
+      setAiSummary(summaryRes);
+
+      // 2. Automatically save & index into Historical Meeting Memory database!
+      setSavingMemory(true);
+      const memoryRes = await api.post('/meetings/memory/process', {
+        meetingId,
+        title: meetingTitle,
+        date: new Date().toISOString().split('T')[0],
+        duration: '00:15:00',
+        projectId: selectedProjectId,
+        participants: [currentUser || 'You'],
+        transcript: fullTranscript,
+        notes,
+      });
+
+      if (memoryRes?.id) {
+        setSavedMemoryId(memoryRes.id);
+      }
     } catch (err: any) {
-      setAiError(err?.message || 'Failed to generate AI meeting summary.');
+      setAiError(err?.message || 'Failed to generate & save meeting memory.');
     } finally {
       setAiLoading(false);
+      setSavingMemory(false);
     }
   };
 
@@ -236,21 +258,36 @@ export default function MeetingAssistantPanel({
           <span className="text-xs text-muted-foreground">{completedPoints} / {totalPoints} Points Completed</span>
         </div>
 
-        {/* AI Summarizer Trigger Button */}
-        <div className="p-3.5 rounded-lg bg-emerald/10 border border-emerald/20 space-y-3">
+        {/* AI Meeting Memory Processing Card */}
+        <div className="p-3.5 rounded-lg bg-emerald/10 border border-emerald/20 space-y-3 shadow-sm">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
-              <span className="text-emerald font-bold">✨</span>
-              <span className="text-xs font-bold text-emerald">SLORECA AI Meeting Intelligence</span>
+              <span className="text-emerald font-bold">🧠</span>
+              <span className="text-xs font-bold text-emerald">SLORECA Meeting Memory</span>
             </div>
             <button
-              onClick={handleSummarize}
-              disabled={aiLoading}
+              onClick={handleSummarizeAndSaveToMemory}
+              disabled={aiLoading || savingMemory}
               className="btn-emerald rounded-md text-xs px-3 py-1.5 font-semibold disabled:opacity-50 flex items-center gap-1"
             >
-              {aiLoading ? 'Analyzing Meeting...' : 'Summarize & Extract Tasks'}
+              {aiLoading ? 'Analyzing & Indexing...' : '✨ Summarize & Save to Memory'}
             </button>
           </div>
+
+          {savedMemoryId && (
+            <div className="p-2 rounded bg-emerald/20 border border-emerald/30 text-xs text-emerald flex items-center justify-between">
+              <span>✓ Permanently saved in SLORECA Memory!</span>
+              <a
+                href={`/meetings/memory/${savedMemoryId}`}
+                target="_blank"
+                rel="noreferrer"
+                className="font-bold underline text-[11px] hover:text-emerald-light"
+              >
+                Open Memory Record →
+              </a>
+            </div>
+          )}
+
           {aiError && <p className="text-xs text-red-600">{aiError}</p>}
         </div>
 
