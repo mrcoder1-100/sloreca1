@@ -1,0 +1,18 @@
+[
+  {
+    "id": "d1",
+    "channelId": "ch-engineering",
+    "title": "API Documentation v2",
+    "content": "Complete API reference for the Sloreca platform including endpoints, authentication, and rate limits.",
+    "author": "Alice Chen",
+    "updatedAt": "2026-03-09"
+  },
+  {
+    "id": "d2",
+    "channelId": "ch-general",
+    "title": "Company Handbook",
+    "content": "Our company values, policies, and procedures for all team members.",
+    "author": "HR Team",
+    "updatedAt": "2026-03-08"
+  }
+]

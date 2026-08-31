@@ -1,0 +1,22 @@
+[
+  {
+    "id": "f1",
+    "channelId": "ch-design",
+    "name": "brand-guidelines-v3.pdf",
+    "size": "2.4 MB",
+    "uploadedBy": "Bob Park",
+    "uploadedAt": "2026-03-10",
+    "type": "pdf",
+    "url": ""
+  },
+  {
+    "id": "f2",
+    "channelId": "ch-engineering",
+    "name": "architecture-diagram.png",
+    "size": "890 KB",
+    "uploadedBy": "Alice Chen",
+    "uploadedAt": "2026-03-09",
+    "type": "image",
+    "url": ""
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "mt1",
+    "channelId": "ch-engineering",
+    "title": "Sprint Planning",
+    "date": "2026-03-13",
+    "time": "10:00",
+    "duration": 60,
+    "description": "Review backlog and assign tasks for sprint 12.",
+    "attendees": [
+      "alice@sloreca.com",
+      "you@sloreca.com"
+    ],
+    "notes": "",
+    "status": "upcoming",
+    "timeZone": "UTC"
+  },
+  {
+    "id": "mt2",
+    "title": "All Hands Meeting",
+    "date": "2026-03-14",
+    "time": "14:00",
+    "duration": 45,
+    "description": "Q1 review and Q2 planning.",
+    "attendees": [
+      "everyone@sloreca.com"
+    ],
+    "notes": "",
+    "status": "upcoming",
+    "timeZone": "UTC"
+  },
+  {
+    "id": "mt3",
+    "channelId": "ch-design",
+    "title": "Design Review",
+    "date": "2026-03-08",
+    "time": "15:00",
+    "duration": 30,
+    "description": "Reviewed new dashboard mockups. Approved with minor changes.",
+    "attendees": [
+      "bob@sloreca.com",
+      "you@sloreca.com"
+    ],
+    "notes": "",
+    "status": "completed",
+    "timeZone": "UTC"
+  },
+  {
+    "id": "mt-f9403082",
+    "channelId": "ch-a759935e",
+    "title": "t1m",
+    "date": "2026-03-12",
+    "time": "14:33",
+    "duration": 30,
+    "description": "",
+    "meetLink": "https://meet.google.com/zso-tvqk-fvf",
+    "calendarEventId": "4lici5icr8bid6ia4a53tjbado",
+    "organizer": "mrcoder100100@gmail.com",
+    "timeZone": "Asia/Calcutta",
+    "attendees": [
+      "you@sloreca.com"
+    ],
+    "notes": "",
+    "status": "upcoming"
+  },
+  {
+    "id": "mt-0c563fec",
+    "channelId": "ch-1bc0b88d",
+    "title": "abc",
+    "date": "2026-03-13",
+    "time": "14:41",
+    "duration": 30,
+    "description": "aaa",
+    "meetLink": "https://meet.google.com/srz-dwsm-ywd",
+    "calendarEventId": "hmvcmtu32d9sfuv7v3q48pq8m0",
+    "organizer": "mrcoder100100@gmail.com",
+    "timeZone": "Asia/Calcutta",
+    "attendees": [
+      "you@sloreca.com"
+    ],
+    "notes": "",
+    "status": "upcoming"
+  },
+  {
+    "id": "mt-68cc4e9a",
+    "channelId": "ch-d3340c19",
+    "title": "t1 meet",
+    "date": "2026-03-25",
+    "time": "00:09",
+    "duration": 30,
+    "description": "",
+    "meetLink": "https://meet.google.com/szp-zktq-jhv",
+    "calendarEventId": "2fc7kult8p03s5r0k4mpngdhd8",
+    "organizer": "mrcoder100100@gmail.com",
+    "timeZone": "Asia/Calcutta",
+    "attendees": [
+      "you@sloreca.com"
+    ],
+    "notes": "",
+    "status": "upcoming"
+  }
+]

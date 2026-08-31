@@ -1,0 +1,71 @@
+[
+  {
+    "id": "t1",
+    "projectId": "p1",
+    "title": "Design system tokens",
+    "description": "Define color, typography, and spacing tokens",
+    "status": "done",
+    "assignee": "Bob Park",
+    "comments": [
+      {
+        "author": "Alice Chen",
+        "text": "Looks great!",
+        "date": "2026-03-08"
+      }
+    ]
+  },
+  {
+    "id": "t2",
+    "projectId": "p1",
+    "title": "Dashboard layout",
+    "description": "Implement the main dashboard grid layout",
+    "status": "in-progress",
+    "assignee": "You",
+    "comments": []
+  },
+  {
+    "id": "t3",
+    "projectId": "p1",
+    "title": "Channel workspace tabs",
+    "description": "Build tabbed workspace for channels",
+    "status": "todo",
+    "assignee": "Alice Chen",
+    "comments": []
+  },
+  {
+    "id": "t4",
+    "projectId": "p1",
+    "title": "Mobile responsive nav",
+    "description": "Make sidebar responsive for mobile",
+    "status": "backlog",
+    "assignee": "You",
+    "comments": []
+  },
+  {
+    "id": "t5",
+    "projectId": "p2",
+    "title": "Audit current endpoints",
+    "description": "Map all v1 endpoints and their usage",
+    "status": "done",
+    "assignee": "Alice Chen",
+    "comments": []
+  },
+  {
+    "id": "t6",
+    "projectId": "p2",
+    "title": "Auth service migration",
+    "description": "Migrate auth endpoints to v2",
+    "status": "in-progress",
+    "assignee": "You",
+    "comments": []
+  },
+  {
+    "id": "t7",
+    "projectId": "p2",
+    "title": "Data service migration",
+    "description": "Migrate data endpoints to v2",
+    "status": "todo",
+    "assignee": "Alice Chen",
+    "comments": []
+  }
+]

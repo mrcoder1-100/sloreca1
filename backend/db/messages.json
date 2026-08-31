@@ -1,0 +1,83 @@
+[
+  {
+    "id": "m1",
+    "channelId": "ch-general",
+    "author": "Alice Chen",
+    "content": "Welcome to Sloreca! Let's get started with our new collaboration platform.",
+    "timestamp": "2026-03-09T10:00:00",
+    "reactions": [
+      {
+        "emoji": "👋",
+        "count": 5
+      }
+    ],
+    "threadCount": 2
+  },
+  {
+    "id": "m2",
+    "channelId": "ch-general",
+    "author": "Bob Park",
+    "content": "Excited to have everyone here. Don't forget to check the Wiki for onboarding docs.",
+    "timestamp": "2026-03-09T10:15:00",
+    "reactions": [
+      {
+        "emoji": "🎉",
+        "count": 1
+      }
+    ],
+    "threadCount": 0
+  },
+  {
+    "id": "m3",
+    "channelId": "ch-engineering",
+    "author": "Alice Chen",
+    "content": "Sprint planning meeting moved to Thursday. Please update your task estimates.",
+    "timestamp": "2026-03-09T14:00:00",
+    "reactions": [],
+    "threadCount": 1
+  },
+  {
+    "id": "m4",
+    "channelId": "ch-design",
+    "author": "Bob Park",
+    "content": "New brand guidelines uploaded to the Files section. Please review.",
+    "timestamp": "2026-03-10T09:00:00",
+    "reactions": [
+      {
+        "emoji": "👍",
+        "count": 4
+      }
+    ],
+    "threadCount": 1
+  },
+  {
+    "id": "m1-r1",
+    "channelId": "ch-general",
+    "author": "You",
+    "content": "Thanks! Happy to be here.",
+    "timestamp": "2026-03-09T10:05:00",
+    "reactions": [],
+    "threadCount": 0,
+    "parentId": "m1"
+  },
+  {
+    "id": "m1-r2",
+    "channelId": "ch-general",
+    "author": "Bob Park",
+    "content": "Let me know if you need anything.",
+    "timestamp": "2026-03-09T10:06:00",
+    "reactions": [],
+    "threadCount": 0,
+    "parentId": "m1"
+  },
+  {
+    "id": "m3-r1",
+    "channelId": "ch-engineering",
+    "author": "You",
+    "content": "Got it, will update estimates today.",
+    "timestamp": "2026-03-09T14:20:00",
+    "reactions": [],
+    "threadCount": 0,
+    "parentId": "m3"
+  }
+]

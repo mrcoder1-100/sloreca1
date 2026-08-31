@@ -1,0 +1,26 @@
+[
+  {
+    "id": "w1",
+    "title": "Getting Started with Sloreca",
+    "content": "Welcome to Sloreca! This guide will walk you through setting up your workspace, joining channels, and collaborating with your team.\n\n## Step 1: Set Up Your Profile\nNavigate to Settings and complete your profile information.\n\n## Step 2: Join Channels\nBrowse available channels and join the ones relevant to your team.\n\n## Step 3: Start Collaborating\nSend messages, share files, and create documents with your team.",
+    "category": "guide",
+    "author": "Admin",
+    "updatedAt": "2026-03-01"
+  },
+  {
+    "id": "w2",
+    "title": "Code Review SOP",
+    "content": "Standard Operating Procedure for code reviews.\n\n1. All PRs require at least 2 approvals\n2. Use conventional commit messages\n3. Include tests for new features\n4. Keep PRs under 400 lines when possible",
+    "category": "sop",
+    "author": "Alice Chen",
+    "updatedAt": "2026-03-05"
+  },
+  {
+    "id": "w3",
+    "title": "FAQ: Remote Work Policy",
+    "content": "**Q: What are the core hours?**\nA: Core hours are 10 AM - 2 PM in your local timezone.\n\n**Q: Is equipment provided?**\nA: Yes, we provide a laptop, monitor, and a stipend for home office setup.\n\n**Q: How do I request time off?**\nA: Submit through the HR portal at least 2 weeks in advance.",
+    "category": "faq",
+    "author": "HR Team",
+    "updatedAt": "2026-03-07"
+  }
+]

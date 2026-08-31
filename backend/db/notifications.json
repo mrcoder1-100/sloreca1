@@ -1,0 +1,62 @@
+[
+  {
+    "id": "n-f05b49ac",
+    "email": "you@sloreca.com",
+    "type": "meeting",
+    "title": "Meeting scheduled: t1m",
+    "description": "2026-03-12 at 14:33",
+    "timestamp": "2026-03-11T07:01:24.735Z",
+    "read": false,
+    "meetingId": "mt-f9403082"
+  },
+  {
+    "id": "n-93e0935c",
+    "email": "you@sloreca.com",
+    "type": "meeting",
+    "title": "Meeting scheduled: abc",
+    "description": "2026-03-13 at 14:41",
+    "timestamp": "2026-03-11T07:11:36.325Z",
+    "read": false,
+    "meetingId": "mt-0c563fec"
+  },
+  {
+    "id": "n-79fa3968",
+    "email": "you@sloreca.com",
+    "type": "meeting",
+    "title": "Meeting scheduled: t5",
+    "description": "2026-03-18 at 19:59",
+    "timestamp": "2026-03-11T10:29:48.542Z",
+    "read": false,
+    "meetingId": "mt-5aebc9ab"
+  },
+  {
+    "id": "n-cc08b39e",
+    "email": "you@sloreca.com",
+    "type": "meeting",
+    "title": "Meeting scheduled: t6",
+    "description": "2026-03-28 at 20:03",
+    "timestamp": "2026-03-11T10:33:44.933Z",
+    "read": false,
+    "meetingId": "mt-1d6a225f"
+  },
+  {
+    "id": "n-753a4f52",
+    "email": "you@sloreca.com",
+    "type": "meeting",
+    "title": "Meeting scheduled: t1 meet",
+    "description": "2026-03-25 at 00:09",
+    "timestamp": "2026-03-11T15:40:03.173Z",
+    "read": false,
+    "meetingId": "mt-68cc4e9a"
+  },
+  {
+    "id": "n-d407fb11",
+    "email": "test@sloreca.com",
+    "type": "meeting",
+    "title": "Meeting scheduled: Test Meeting Fallback",
+    "description": "2026-09-01 at 14:00",
+    "timestamp": "2026-08-31T06:55:06.414Z",
+    "read": false,
+    "meetingId": "mt-1d2a940a"
+  }
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "id": "p1",
+    "channelId": "ch-design",
+    "name": "Platform Redesign",
+    "description": "Complete redesign of the Sloreca platform UI/UX",
+    "owner": "Bob Park",
+    "status": "in-progress",
+    "deadline": "2026-03-28",
+    "progress": 65,
+    "members": [
+      "Alice Chen",
+      "Bob Park",
+      "You"
+    ],
+    "color": "#005542",
+    "files": [
+      {
+        "id": "pf1",
+        "name": "UI-kit-v4.fig",
+        "size": "8.2 MB",
+        "uploadedBy": "Bob Park",
+        "uploadedAt": "2026-03-10"
+      },
+      {
+        "id": "pf2",
+        "name": "dashboard-wireframes.pdf",
+        "size": "2.1 MB",
+        "uploadedBy": "Alice Chen",
+        "uploadedAt": "2026-03-11"
+      }
+    ],
+    "discussions": [
+      {
+        "id": "pd1",
+        "author": "Alice Chen",
+        "message": "We should align on the navigation density for mobile.",
+        "timestamp": "2026-03-10T09:10:00"
+      },
+      {
+        "id": "pd2",
+        "author": "You",
+        "message": "Agreed. I will share a compact variant by EOD.",
+        "timestamp": "2026-03-10T11:40:00"
+      }
+    ]
+  },
+  {
+    "id": "p2",
+    "channelId": "ch-engineering",
+    "name": "API v2 Migration",
+    "description": "Migrate all services to API v2 endpoints",
+    "owner": "Alice Chen",
+    "status": "review",
+    "deadline": "2026-04-05",
+    "progress": 30,
+    "members": [
+      "Alice Chen",
+      "You"
+    ],
+    "color": "#B87333",
+    "files": [
+      {
+        "id": "pf3",
+        "name": "endpoint-map.xlsx",
+        "size": "780 KB",
+        "uploadedBy": "Alice Chen",
+        "uploadedAt": "2026-03-08"
+      },
+      {
+        "id": "pf4",
+        "name": "migration-checklist.md",
+        "size": "14 KB",
+        "uploadedBy": "You",
+        "uploadedAt": "2026-03-10"
+      }
+    ],
+    "discussions": [
+      {
+        "id": "pd3",
+        "author": "You",
+        "message": "Auth service is 70% migrated, need QA on token refresh.",
+        "timestamp": "2026-03-10T13:15:00"
+      }
+    ]
+  },
+  {
+    "id": "p3",
+    "channelId": "ch-general",
+    "name": "Company Handbook Refresh",
+    "description": "Update policies, onboarding steps, and team directory content.",
+    "owner": "HR Team",
+    "status": "not-started",
+    "deadline": "2026-04-15",
+    "progress": 10,
+    "members": [
+      "HR Team",
+      "You",
+      "Bob Park"
+    ],
+    "color": "#4B6CB7",
+    "files": [
+      {
+        "id": "pf5",
+        "name": "handbook-outline.docx",
+        "size": "120 KB",
+        "uploadedBy": "HR Team",
+        "uploadedAt": "2026-03-11"
+      }
+    ],
+    "discussions": [
+      {
+        "id": "pd4",
+        "author": "HR Team",
+        "message": "Please share any onboarding gaps you noticed.",
+        "timestamp": "2026-03-11T09:00:00"
+      }
+    ]
+  },
+  {
+    "id": "p-2c927a07",
+    "name": "sloreca",
+    "description": "",
+    "progress": 10,
+    "members": [
+      "you@sloreca.com"
+    ],
+    "color": "#005542"
+  },
+  {
+    "id": "p-90956c2b",
+    "name": "hi",
+    "description": "",
+    "progress": 1,
+    "members": [
+      "you@sloreca.com"
+    ],
+    "color": "#005542",
+    "channelId": "ch-161e2163",
+    "owner": "aa",
+    "status": "in-progress",
+    "deadline": "2026-03-28",
+    "files": [],
+    "discussions": []
+  },
+  {
+    "id": "p-c42400f7",
+    "name": "hi2",
+    "description": "",
+    "progress": 2,
+    "members": [
+      "you@sloreca.com"
+    ],
+    "color": "#005542",
+    "channelId": "ch-a759935e",
+    "owner": "asd",
+    "status": "review",
+    "deadline": "2026-03-27",
+    "files": [],
+    "discussions": []
+  },
+  {
+    "id": "p-fecf710b",
+    "name": "t1",
+    "description": "",
+    "progress": 0,
+    "members": [
+      "you@sloreca.com"
+    ],
+    "color": "#005542",
+    "channelId": "ch-d3340c19",
+    "owner": "mr x",
+    "status": "in-progress",
+    "deadline": "2026-03-26",
+    "files": [],
+    "discussions": []
+  }
+]

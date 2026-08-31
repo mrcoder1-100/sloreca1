@@ -1,0 +1,16 @@
+[
+  {
+    "id": "391dc7a3-baaf-4524-ae23-9c269c0fc43b",
+    "name": "mr x",
+    "email": "mrcoder100100@gmail.com",
+    "passwordHash": "asdfgh",
+    "createdAt": "2026-03-10T16:54:33.404Z"
+  },
+  {
+    "id": "146b01db-57a7-46fa-b08a-5ed3dc31ce3f",
+    "name": "sam",
+    "email": "mrcoder200200@gmail.com",
+    "passwordHash": "$2a$10$Ts3lDc2jUo.h87OIl9uT0.Ao1gDzyURyd7pU.XkYJEPn62NyWfCtW",
+    "createdAt": "2026-08-30T17:59:41.859Z"
+  }
+]

@@ -1,0 +1,69 @@
+[
+  {
+    "id": "ch-general",
+    "name": "General",
+    "description": "Company-wide announcements and updates",
+    "members": [
+      "you@sloreca.com",
+      "alice@sloreca.com",
+      "bob@sloreca.com"
+    ],
+    "createdAt": "2026-03-01"
+  },
+  {
+    "id": "ch-engineering",
+    "name": "Engineering",
+    "description": "Engineering team discussions",
+    "members": [
+      "you@sloreca.com",
+      "alice@sloreca.com"
+    ],
+    "createdAt": "2026-03-02"
+  },
+  {
+    "id": "ch-design",
+    "name": "Design",
+    "description": "Design team workspace",
+    "members": [
+      "you@sloreca.com",
+      "bob@sloreca.com"
+    ],
+    "createdAt": "2026-03-03"
+  },
+  {
+    "id": "ch-a759935e",
+    "name": "test1",
+    "description": "t1",
+    "members": [
+      "you@sloreca.com"
+    ],
+    "createdAt": "2026-03-11"
+  },
+  {
+    "id": "ch-97bcb386",
+    "name": "test2",
+    "description": "",
+    "members": [
+      "you@sloreca.com"
+    ],
+    "createdAt": "2026-03-11"
+  },
+  {
+    "id": "ch-161e2163",
+    "name": "test3",
+    "description": "",
+    "members": [
+      "you@sloreca.com"
+    ],
+    "createdAt": "2026-03-11"
+  },
+  {
+    "id": "ch-d3340c19",
+    "name": "test1",
+    "description": "",
+    "members": [
+      "you@sloreca.com"
+    ],
+    "createdAt": "2026-03-11"
+  }
+]
